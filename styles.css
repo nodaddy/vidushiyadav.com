@@ -1,0 +1,145 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --text: #fff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --card: #141414;
+  --line: rgba(255, 255, 255, 0.16);
+  --danger: #ff6b6b;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.meet-btn {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.5rem + var(--safe-bottom));
+  transform: translateX(-50%);
+  min-width: 10.5rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.meet-btn:focus-visible,
+.gate-submit:focus-visible,
+.gate-input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.meet-btn[hidden] {
+  display: none;
+}
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: calc(1rem + var(--safe-top)) 1rem calc(1rem + var(--safe-bottom));
+}
+
+.gate[hidden] {
+  display: none;
+}
+
+.gate-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.gate-card {
+  position: relative;
+  width: min(22rem, 100%);
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.gate-label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.gate-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #0b0b0b;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.gate-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.gate-submit {
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #111;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .meet-btn {
+    bottom: 2.25rem;
+    min-width: 12rem;
+    font-size: 1.15rem;
+  }
+}
