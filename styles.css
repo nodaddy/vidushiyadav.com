@@ -1,13 +1,14 @@
 :root {
-  color-scheme: dark;
-  --bg: #000;
-  --text: #fff;
-  --muted: rgba(255, 255, 255, 0.72);
-  --card: #141414;
-  --line: rgba(255, 255, 255, 0.16);
-  --danger: #ff6b6b;
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+  --wall: #e7f0f3;
+  --paper: #fbfcfd;
+  --ink: #1c3a45;
+  --muted: #5d7a84;
+  --line: #c5d6dc;
+  --teal: #1f6f78;
+  --cross: #c4453c;
   --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * {
@@ -19,127 +20,127 @@
 html,
 body {
   height: 100%;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
 }
 
 body {
-  min-height: 100dvh;
-}
-
-.stage {
-  position: relative;
-  width: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  background: #000;
-}
-
-.video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #000;
-}
-
-.meet-btn {
-  position: absolute;
-  left: 50%;
-  bottom: calc(1.5rem + var(--safe-bottom));
-  transform: translateX(-50%);
-  min-width: 10.5rem;
-  min-height: 3.25rem;
-  padding: 0.9rem 1.6rem;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  font-size: 1.05rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-.meet-btn:focus-visible,
-.gate-submit:focus-visible,
-.gate-input:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-.meet-btn[hidden] {
-  display: none;
-}
-
-.gate {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  width: 100%;
+  height: 100dvh;
+}
+
+.clinic {
+  width: 100%;
+  height: 100dvh;
   display: grid;
   place-items: center;
-  padding: calc(1rem + var(--safe-top)) 1rem calc(1rem + var(--safe-bottom));
+  padding: calc(1.25rem + var(--safe-top)) 1.1rem calc(1.25rem + var(--safe-bottom));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 28%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 31px,
+      rgba(31, 111, 120, 0.035) 31px,
+      rgba(31, 111, 120, 0.035) 32px
+    ),
+    var(--wall);
 }
 
-.gate[hidden] {
-  display: none;
-}
-
-.gate-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.62);
-}
-
-.gate-card {
-  position: relative;
-  width: min(22rem, 100%);
+.chart {
+  width: min(34rem, 100%);
+  min-height: min(22rem, calc(100dvh - 2.5rem));
   display: grid;
-  gap: 0.75rem;
-  padding: 1.25rem;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.5rem;
+  padding: 1.4rem 1.25rem 1.15rem;
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--card);
+  border-radius: 0.35rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 40px rgba(28, 58, 69, 0.08);
 }
 
-.gate-label {
-  font-size: 0.95rem;
-  color: var(--muted);
+.chart-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.gate-input {
+.cross {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--cross);
+  border-radius: 1px;
+}
+
+.cross::before {
+  width: 0.28rem;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cross::after {
   width: 100%;
-  min-height: 3rem;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: #0b0b0b;
-  color: var(--text);
-  font-size: 1rem;
+  height: 0.28rem;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-.gate-error {
-  color: var(--danger);
-  font-size: 0.9rem;
+.dept {
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.gate-submit {
-  min-height: 3rem;
-  border: 0;
-  border-radius: 0.75rem;
-  background: #fff;
-  color: #111;
-  font-size: 1rem;
-  font-weight: 650;
-  cursor: pointer;
+.note {
+  align-self: center;
+  text-align: center;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: clamp(1.45rem, 6.2vw, 2.15rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.chart-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @media (min-width: 768px) {
-  .meet-btn {
-    bottom: 2.25rem;
-    min-width: 12rem;
-    font-size: 1.15rem;
+  .chart {
+    padding: 1.8rem 2rem 1.4rem;
+    min-height: 24rem;
+  }
+
+  .note {
+    font-size: 2.2rem;
   }
 }
